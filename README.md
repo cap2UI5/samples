@@ -271,3 +271,20 @@ npm publish --access public
 npx npm@11 trust github @cap2ui5/samples --file release.yml --repo cap2UI5/samples --allow-publish
 git tag v0.1.0 && git push origin v0.1.0    # finds 0.1.0 on npm and publishes nothing
 ```
+
+## Playground
+
+Run `npm install` and `npm run gallery` from the checkout. Open
+[the local gallery](http://localhost:4004/playground/index.html#493).
+The first build fetches the pinned ABAP sources. Set `ABAP_SAMPLES` to an
+existing checkout at that commit for an offline build. UI5 loads from the CDN.
+
+Search by keyword or number, filter by category and share the URL of a sample.
+Compare the two source files or copy one. Download ZIP includes the CAP app,
+its ABAP source, licenses and instructions. Sign in locally as alice with
+an empty password. Local preview runs real CAP events.
+
+`npm run gallery:build` emits a static gallery under `app/playground`.
+The public preview renders the first XML view and model from a real development
+roundtrip. Server events and runtime-specific controls need the local project.
+The generated files stay out of the npm package.

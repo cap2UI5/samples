@@ -41,6 +41,9 @@ jobs:
           persist-credentials: false
       - name: srv/apps is what abap2js makes of the pinned samples
         run: node scripts/generate.mjs --check --samples .abap2UI5-samples
+      - run: npm run gallery:build
+        env:
+          ABAP_SAMPLES: .abap2UI5-samples
       # every sample beside its transpiled ABAP original, roundtrip for roundtrip
       - name: the samples behave as their ABAP originals
         run: |

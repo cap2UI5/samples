@@ -6,6 +6,8 @@ versions [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Add the searchable playground, source comparison and ZIP downloads. Serve live events locally with npm run gallery.
+
 ## [0.5.0] - 2026-11-27
 
 - The samples are abap2UI5/samples at its release 1.151.0 (`2bdb488`), and
