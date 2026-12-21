@@ -6,6 +6,10 @@ versions [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-21
+
+- Support plugin 0.10.x alongside 0.8.x and 0.9.x.
+
 - Add a browser lab, shareable source, TypeScript export and a Chromium test.
 - Generate with the split translator and plugin 0.9.0. Match the runtime transpiler and handle the async share link in 498 by hand.
 
