@@ -8,6 +8,9 @@ import path from "node:path";
 import { test } from "node:test";
 import { actions, destroys, post, ROOT, serve, slot, wellFormed } from "./server.mjs";
 
+// The runtime changed its default MessageBox type in the 0.9 plugin.
+const plugin = JSON.parse(fs.readFileSync(path.join(ROOT,"node_modules/@cap2ui5/cds-plugin/package.json")));
+const boxType = plugin.version.startsWith("0.8.") ? "show" : "information";
 const s = serve();
 const P = (o) => post(s.url, o);
 const ok = (r) => assert.equal(r.status, 200, r.text.slice(0, 500));
@@ -59,7 +62,7 @@ test("494 Data Binding: the typed name reaches the backend, the greeting comes b
   ok(greet);
   assert.deepEqual(greet.json.MODEL, { NAME: "Ada", GREETING: "Hello Ada!" });
   assert.deepEqual(actions(greet)[0].slice(0, 3),
-    ["MESSAGE_BOX", "show", "Roundtrip done: the backend read NAME = 'Ada' and wrote GREETING back into the view."]);
+    ["MESSAGE_BOX", boxType, "Roundtrip done: the backend read NAME = 'Ada' and wrote GREETING back into the view."]);
 });
 
 test("495 Lifecycle: init, event, and the return from a called app", async () => {
@@ -123,7 +126,7 @@ test("167 Event Arguments: fixed values and client-side expressions travel with 
   ]);
 
   const fix = await P({ app: APP, id: start.id, event: "EVENT_FIX_VAL", args: ["FIX_VAL"] });
-  assert.deepEqual(actions(fix)[0].slice(0, 3), ["MESSAGE_BOX", "show", "backend event: FIX_VAL"]);
+  assert.deepEqual(actions(fix)[0].slice(0, 3), ["MESSAGE_BOX", boxType, "backend event: FIX_VAL"]);
 });
 
 test("161 Dialog inside a Dialog: open, chain to the second, back to the first, close", async () => {

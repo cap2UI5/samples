@@ -6,6 +6,8 @@ versions [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Prepare 0.5.1 for both the 0.8 plugin and the split 0.9 plugin. Exercise the version-specific message type.
+
 - Add the searchable playground, source comparison and ZIP downloads. Serve live events locally with npm run gallery.
 
 ## [0.5.0] - 2026-11-27
