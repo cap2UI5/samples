@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground · cap2UI5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18213a;background:#f6f7fa;font:16px/1.5 system-ui}a{color:#174a91}button,select,input,.download{font:inherit;padding:.45em .75em;background:white;color:inherit;border:1px solid #c8cfda;border-radius:7px;cursor:pointer}button:hover,a:hover{color:#a41432}button[aria-pressed=true],.download{background:#192642;color:white}.download{text-decoration:none}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:18px 3vw;background:white;border-bottom:1px solid #dde2eb}header strong{color:#af1536;font-size:21px}header a{margin-left:auto}main{display:grid;grid-template-columns:255px minmax(0,1fr);gap:2vw;padding:2vw}aside input,aside select,aside button{width:100%;margin-bottom:7px;text-align:left}#items{max-height:68vh;overflow:auto}#items button{font-size:14px}small{display:block;color:#54617b;margin-bottom:8px}h1{font-size:clamp(22px,2.4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:8px 0}iframe,pre{width:100%;height:55vh;border:1px solid #d5dae5;border-radius:10px;background:white;margin:14px 0}pre{padding:20px;overflow:auto;background:#18213a;color:#ecf4ff;font:14px/1.65 monospace}#source{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px}#source[hidden]{display:none}footer{font-size:14px}p{max-width:76ch}#items b{display:block;font:12px monospace;opacity:.8} @media(max-width:740px){main{grid-template-columns:1fr;padding:16px}#items{max-height:130px}nav{gap:5px;font-size:14px}}
+</style>
+<header><strong>cap2UI5</strong> Playground <a href="https://cap2ui5.github.io/docs/">Documentation ↗</a></header>
+<main><aside><input id="q" type="search" placeholder="Search examples" aria-label="Search examples"><select id="group" aria-label="Category"><option value="">All categories</option></select><small id="count" aria-live="polite"></small><div id="items"></div></aside>
+<section><small id="label"></small><h1 id="title">Loading examples…</h1><p id="summary"></p>
+<nav><button data-mode="preview">Preview</button><button data-mode="js">JavaScript</button><button data-mode="abap">ABAP</button><button data-mode="both">Compare</button><a class="download" id="download" download>Download ZIP</a></nav>
+<iframe title="Sample preview" id="preview"></iframe>
+<div id="source" hidden><section id="js"><button>Copy JavaScript</button><pre></pre></section><section id="abap"><button>Copy ABAP</button><pre></pre></section></div>
+<footer><span id="note"></span><a id="link">Permalink</a><a href="https://github.com/cap2UI5/samples#playground">Run locally ↗</a></footer>
+</section></main>
+<script type="module" src="gallery.js"></script></html>

@@ -9,3 +9,4 @@ package-lock.json
 # the differential test's transpiled originals and open-abap-core (scripts/originals.mjs)
 test/.originals/
 .deps/
+app/playground/

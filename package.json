@@ -1,6 +1,6 @@
 {
   "name": "@cap2ui5/samples",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "abap2UI5's samples as cap2UI5 apps: add the package to a CAP project and they run beside its own apps. Every sample a plain JavaScript class, translated from its ABAP original line for line.",
   "keywords": [
     "cap",
@@ -35,7 +35,7 @@
     "node": ">=22"
   },
   "peerDependencies": {
-    "@cap2ui5/cds-plugin": "^0.8.0"
+    "@cap2ui5/cds-plugin": "^0.8.0 || ^0.9.0"
   },
   "devDependencies": {
     "@abaplint/core": "^2.120.60",
@@ -44,7 +44,8 @@
     "@cap-js/sqlite": "^3",
     "@cap2ui5/cds-plugin": "^0.8.0",
     "@sap/cds": "^10",
-    "fast-xml-parser": "^5.11.1"
+    "fast-xml-parser": "^5.11.1",
+    "fflate": "^0.8.4"
   },
   "scripts": {
     "start": "cds-serve",
@@ -54,7 +55,9 @@
     "check:generated": "node scripts/generate.mjs --check",
     "originals": "node scripts/originals.mjs",
     "differential": "node scripts/originals.mjs && node --test test/differential.mjs",
-    "consumer-test": "node scripts/consumer-test.mjs"
+    "consumer-test": "node scripts/consumer-test.mjs",
+    "gallery:build": "node scripts/gallery.mjs --static",
+    "gallery": "node scripts/gallery.mjs && cds-serve"
   },
   "cds": {
     "requires": {
