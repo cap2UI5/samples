@@ -35,6 +35,9 @@
 // had to reach for raw JavaScript to step back.
 import { defineApp, z2ui5_cl_ui5_view_builder, z2ui5_if_client } from "@cap2ui5/cds-plugin";
 
+// ABAP changes case one character at a time: ß stays ß, where JavaScript writes SS
+const _upper = (s) => Array.from(s, (c) => (c.toUpperCase().length === 1 ? c.toUpperCase() : c)).join("");
+
 defineApp("Z2UI5_CL_SMP_APP_499", class {
 
   quantity = "";
@@ -231,7 +234,7 @@ defineApp("Z2UI5_CL_SMP_APP_499", class {
 
     // '/detail' or '/detail/{variant}' - everything else is the first page
     const lv_hash = this.client.get().s_config.hash;
-    this.check_detail = (lv_hash.toUpperCase().includes("/detail".toUpperCase()));
+    this.check_detail = (_upper(lv_hash).includes(_upper("/detail")));
     if (this.check_detail === true) {
       const lv_variant = (lv_hash.includes(("/detail/")) ? lv_hash.slice(lv_hash.indexOf(("/detail/")) + ("/detail/").length) : "");
       if ([...lv_variant].every((c) => "abc".includes(c)) && lv_variant !== "") {

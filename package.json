@@ -39,13 +39,19 @@
   },
   "devDependencies": {
     "@abaplint/core": "^2.120.60",
-    "@abaplint/transpiler-cli": "2.14.35",
+    "@abaplint/transpiler-cli": "2.14.41",
     "@cap-js/cds-test": "^1.0.2",
     "@cap-js/sqlite": "^3",
-    "@cap2ui5/cds-plugin": "^0.8.0",
+    "@cap2ui5/abap2js": "0.9.0",
+    "@cap2ui5/cds-plugin": "0.9.0",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
     "@sap/cds": "^10",
+    "esbuild": "0.28.2",
     "fast-xml-parser": "^5.11.1",
-    "fflate": "^0.8.4"
+    "fflate": "^0.8.4",
+    "playwright": "1.66.1",
+    "quickjs-emscripten": "0.32.0",
+    "typescript": "5.9.3"
   },
   "scripts": {
     "start": "cds-serve",
@@ -57,7 +63,8 @@
     "differential": "node scripts/originals.mjs && node --test test/differential.mjs",
     "consumer-test": "node scripts/consumer-test.mjs",
     "gallery:build": "node scripts/gallery.mjs --static",
-    "gallery": "node scripts/gallery.mjs && cds-serve"
+    "gallery": "node scripts/gallery.mjs && cds-serve",
+    "test:lab": "node test/lab.mjs"
   },
   "cds": {
     "requires": {

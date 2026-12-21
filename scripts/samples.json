@@ -54,7 +54,6 @@
     "z2ui5_cl_smp_app_494",
     "z2ui5_cl_smp_app_495",
     "z2ui5_cl_smp_app_496",
-    "z2ui5_cl_smp_app_498",
     "z2ui5_cl_smp_app_499",
     "z2ui5_cl_smp_app_506",
     "z2ui5_cl_smp_app_507",
@@ -75,6 +74,7 @@
     "z2ui5_cl_smp_app_537"
   ],
   "handwritten": {
+    "z2ui5_cl_smp_app_498": "Await app_state_get_href inside the event helper in 0.9",
     "z2ui5_cl_smp_app_011": "LOOP AT t_tab REFERENCE INTO writes through the row, and DELETE t_tab WHERE (abap2js: neither supported yet)",
     "z2ui5_cl_smp_app_176": "ASSIGN mt_layout[ fname = ... ] TO FIELD-SYMBOL( ) writes through the row (abap2js: ASSIGN not supported yet)",
     "z2ui5_cl_smp_app_488": "ASSIGN ls_get-r_event_data->* TO FIELD-SYMBOL( ) (abap2js: not supported yet)",

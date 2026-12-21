@@ -49,3 +49,14 @@ jobs:
         run: |
           node scripts/originals.mjs --samples .abap2UI5-samples
           node --test test/differential.mjs
+      - name: Exercise the browser lab and compile its downloaded starter
+        run: |
+          npx --no-install playwright install --with-deps chromium --only-shell
+          python3 -m http.server 49195 --bind 127.0.0.1 --directory app/playground &
+          trap 'kill $!' EXIT
+          LAB_URL=http://127.0.0.1:49195/ LAB_ZIP="$RUNNER_TEMP/lab.zip" npm run test:lab
+          cd "$RUNNER_TEMP"
+          unzip lab.zip -d lab
+          cd lab
+          npm install
+          npx --no-install tsc

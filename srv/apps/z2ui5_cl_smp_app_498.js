@@ -30,7 +30,7 @@ defineApp("Z2UI5_CL_SMP_APP_498", class {
   share_link   = "";
   state_in_url = false;
 
-  main(client) {
+  async main(client) {
 
     this.client = client;
 
@@ -47,7 +47,7 @@ defineApp("Z2UI5_CL_SMP_APP_498", class {
       this.view_display();
 
     } else if (client.check_on_event()) {
-      this.on_event();
+      await this.on_event();
     }
 
   }
@@ -125,7 +125,7 @@ defineApp("Z2UI5_CL_SMP_APP_498", class {
 
   }
 
-  on_event() {
+  async on_event() {
 
     switch (this.client.get_event()) {
 
@@ -153,7 +153,7 @@ defineApp("Z2UI5_CL_SMP_APP_498", class {
         // origin, path and (inside the FLP) the shell hash all survive in it.
         // Copying is then just the generic clipboard action; the same string
         // could go into a mail or a QR code
-        this.share_link = this.client.app_state_get_href();
+        this.share_link = await this.client.app_state_get_href();
         this.client.follow_up_action({ val:   z2ui5_if_client.cs_event.clipboard_copy,
                                   t_arg: [ this.share_link ] });
         this.client.message_toast_display("link copied - open it anywhere");

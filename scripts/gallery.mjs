@@ -1,3 +1,5 @@
+import {build} from "esbuild";
+import {fileURLToPath} from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -28,9 +30,14 @@ const files = fs.readdirSync("srv/apps").filter(n => /^z2ui5_cl_smp_app_\d+\.js$
 const read = f => fs.readFileSync("srv/apps/"+f,"utf8");
 const manifest = {
   private:true, type:"module", scripts:{ start:"cds-serve" },
-  dependencies:{"@sap/cds":"^10","@cap-js/sqlite":"^3","@cap2ui5/cds-plugin":"0.8.0"},
+  dependencies:{"@sap/cds":"^10","@cap-js/sqlite":"^3","@cap2ui5/cds-plugin":JSON.parse(fs.readFileSync("package.json")).devDependencies["@cap2ui5/cds-plugin"]},
   cds:{requires:{db:{kind:"sqlite",credentials:{url:":memory:"}}}}
 };
+fs.writeFileSync(out+"/starter.json", JSON.stringify(manifest));
+fs.copyFileSync("LICENSE",out+"/LICENSE.txt");
+fs.writeFileSync(out+"/ABAP-LICENSE.txt",git("show",pin+":LICENSE"));
+fs.copyFileSync(fileURLToPath(import.meta.resolve("@jitl/quickjs-wasmfile-release-sync/wasm")),out+"/emscripten-module.wasm");
+await build({entryPoints:["scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
 const catalog = [];
 await cds.plugins;
 assert.equal(cds.env.requires.db.kind,"sqlite");

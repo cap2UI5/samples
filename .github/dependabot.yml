@@ -12,6 +12,8 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "@abaplint/transpiler-cli" # Pin to the runtime build in originals.mjs.
     groups:
       cap2ui5:
         patterns: ["@cap2ui5/*"]

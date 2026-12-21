@@ -179,3 +179,12 @@ test("125 Tab Title: the set_title front-end action", async () => {
   ok(set);
   assert.deepEqual(actions(set), [["SET_TITLE", "Invoices"]]);
 });
+
+test("498 waits for the current link before sharing", async () => {
+  const app = "Z2UI5_CL_SMP_APP_498";
+  const start = await P({ app });
+  const result = await P({app,id:start.id,event:"SHARE"});
+  ok(result);
+  assert.match(result.json.MODEL.SHARE_LINK, /z2ui5-xapp-state=[A-F0-9]{32}/);
+  assert.ok(actions(result).some(row=>row.includes(result.json.MODEL.SHARE_LINK)));
+});

@@ -1,0 +1,32 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser=await chromium.launch({executablePath:process.env.PW_CHROMIUM});
+try{
+  const p=await browser.newPage({httpCredentials:{username:"alice",password:""}});
+  p.on("pageerror",e=>console.log(e.message));
+  p.on("console",m=>{if(m.type()==="error") console.log(m.text().slice(0,160));});
+  await p.goto((process.env.LAB_URL || "http://127.0.0.1:49191/playground/")+"lab.html");
+  const frame=p.frameLocator("iframe");
+  await p.waitForFunction(()=>document.querySelector("#status").textContent!=="Running…" && document.querySelector("#status").textContent.length);
+  console.log(await p.locator("#status").innerText());
+  await frame.locator("input").first().fill("Ada",{timeout:20000});
+  await frame.getByText("Greet",{exact:true}).click();
+  await frame.getByText("Hello Ada!",{exact:true}).waitFor();
+  await p.selectOption("#starter","ts");
+  await frame.getByText("Add one").click();
+  await frame.getByText("Clicks: 1").waitFor();
+  await p.click('[data-tab="events"]');
+  assert.match(await p.locator("#output").innerText(),/ADD/);
+  const download=p.waitForEvent("download");
+  await p.click("#zip");
+  if(process.env.LAB_ZIP)await (await download).saveAs(process.env.LAB_ZIP);
+  else await download;
+  await p.fill("#code","while(true){}");
+  await p.click("#run");
+  await p.waitForFunction(()=>/interrupt|limit/i.test(document.querySelector("#status").textContent));
+  await p.click("#reset");
+  await frame.getByText("Clicks: 0").waitFor();
+  await p.setViewportSize({width:375,height:720});
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=375));
+  console.log("Lab OK");
+}finally{await browser.close();}

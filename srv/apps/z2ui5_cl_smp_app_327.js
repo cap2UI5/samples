@@ -27,6 +27,17 @@ const ty_s_type = {
   type: "",
 };
 
+// substring( ): outside the text ABAP raises CX_SY_RANGE_OUT_OF_BOUNDS
+const _sub = (s, off, len) => {
+  if (!(off >= 0 && off <= s.length && (len === undefined || (len >= 0 && off + len <= s.length)))) {
+    throw new Error(`CX_SY_RANGE_OUT_OF_BOUNDS: substring( off = ${off}${len === undefined ? "" : ` len = ${len}`} ) of a text of ${s.length}`);
+  }
+  return s.substr(off, len);
+};
+
+// ABAP changes case one character at a time: İ becomes i, not two characters
+const _lower = (s) => Array.from(s, (c) => (c.toLowerCase().length === 1 ? c.toLowerCase() : c)).join("");
+
 defineApp("Z2UI5_CL_SMP_APP_327", class {
 
   s_storage = ty_s_storage;
@@ -178,12 +189,12 @@ defineApp("Z2UI5_CL_SMP_APP_327", class {
     // search. An app parsing arbitrary JSON wants a real parser instead.
     const lv_marker = `"${name}":"`;
 
-    const lv_off = json.toLowerCase().indexOf(lv_marker.toLowerCase());
+    const lv_off = _lower(json).indexOf(_lower(lv_marker));
     if (lv_off < 0) {
       return result;
     }
 
-    result = ((json.substr(lv_off + lv_marker.length)).includes(("\"")) ? (json.substr(lv_off + lv_marker.length)).slice(0, (json.substr(lv_off + lv_marker.length)).indexOf(("\""))) : "");
+    result = ((_sub(json, lv_off + lv_marker.length)).includes(("\"")) ? (_sub(json, lv_off + lv_marker.length)).slice(0, (_sub(json, lv_off + lv_marker.length)).indexOf(("\""))) : "");
 
     return result;
   }

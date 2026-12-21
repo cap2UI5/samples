@@ -6,6 +6,11 @@ versions [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Add a browser lab, shareable source, TypeScript export and a Chromium test.
+- Generate with the split translator and plugin 0.9.0. Match the runtime transpiler and handle the async share link in 498 by hand.
+
+## [0.5.1] - 2026-12-21
+
 - Prepare 0.5.1 for both the 0.8 plugin and the split 0.9 plugin. Exercise the version-specific message type.
 
 - Add the searchable playground, source comparison and ZIP downloads. Serve live events locally with npm run gallery.

@@ -31,6 +31,7 @@ async function select(){
   el("summary").textContent=summary;
   el("label").textContent=group+" / "+app;
   el("link").href="#"+id;
+  el("lab").href="lab.html#id="+(["493","494"].includes(id)?id:"494");
   el("download").href=id+".zip";
   el("preview").src=live?"/rest/root/z2ui5?app_start="+app:"preview.html?app="+id+"#"+id;
   el("note").textContent=live?"Live CAP session · sign in as alice with an empty password.":"First screen rendered with UI5. Run locally for server events.";
