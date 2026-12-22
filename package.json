@@ -46,6 +46,7 @@
     "@cap2ui5/cds-plugin": "0.10.0",
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
     "@sap/cds": "^10",
+    "buffer": "^6.0.3",
     "esbuild": "0.28.2",
     "fast-xml-parser": "^5.11.1",
     "fflate": "^0.8.4",

@@ -4,6 +4,7 @@ sap.ui.define(["sap/m/VBox","sap/m/Text","sap/m/Title","sap/m/Input","sap/m/Butt
 function(VBox,Text,Title,Input,Button,Label){
   const root=document.getElementById("root");
   let previous;
+  window.addEventListener("message",e=>{if(e.source===parent && e.origin===location.origin && e.data?.clear){previous?.destroy();previous=null;root.replaceChildren();}});
   window.addEventListener("message",e=>{
     if(e.source!==parent || e.origin!==location.origin || !e.data?.xml)return;
     const {xml,model}=e.data;
