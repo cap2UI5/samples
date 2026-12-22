@@ -1,7 +1,10 @@
 import {zipSync,strToU8} from "fflate";
+import {createEditor} from "./editor.js";
+import {highlight} from "./syntax.js";
+import {parser as xml} from "@lezer/xml";
 const el=k=>document.getElementById(k);
 const frame=document.querySelector("iframe");
-const editor=el("code");
+const editor=createEditor(el("code"));
 const ts=`import { defineApp, type Client } from "@cap2ui5/cds-plugin";
 
 defineApp("COUNTER", class {
@@ -22,7 +25,10 @@ let worker,timer,tab="messages",info={},events=[];
 const status=s=>el("status").textContent=s;
 function show(){
   for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",b.dataset.tab===tab);
-  el("output").textContent=tab==="xml"?info.xml||"":tab==="messages"?(info.messages||[]).join("\n"):JSON.stringify(tab==="events"?events:info.model,null,2);
+  const output=el("output");
+  if(tab==="xml")highlight(output,info.xml||"",xml);
+  else if(tab==="messages")output.textContent=(info.messages||[]).join("\n");
+  else highlight(output,JSON.stringify(tab==="events"?events:info.model,null,2)??"");
 }
 function send(data){
   clearTimeout(timer);
@@ -54,7 +60,9 @@ const params=new URLSearchParams(location.hash.slice(1));
 starter.value=["493","494","ts"].includes(params.get("id"))?params.get("id"):"494";
 async function reset(){
   const id=starter.value;
-  editor.value=id==="ts"?ts:(await (await fetch(id+".json")).json()).js;
+  const source=id==="ts"?ts:(await (await fetch(id+".json")).json()).js;
+  if(starter.value!==id)return;
+  editor.load(source,id==="ts");
   history.replaceState(null,"","#id="+id);
   run();
 }
@@ -82,4 +90,4 @@ el("zip").onclick=async()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zipSync(files)]));a.download="cap2ui5-lab.zip";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
-if(params.has("studio")&&sessionStorage.getItem("studio-source")){editor.value=sessionStorage.getItem("studio-source");sessionStorage.removeItem("studio-source");status("Review generated code and press Run");}else if(params.has("code")){editor.value=params.get("code");status("Review shared code before running");}else await reset();
+if(params.has("studio")&&sessionStorage.getItem("studio-source")){editor.load(sessionStorage.getItem("studio-source"),false);sessionStorage.removeItem("studio-source");status("Review generated code and press Run");}else if(params.has("code")){editor.load(params.get("code"),starter.value==="ts");status("Review shared code before running");}else await reset();

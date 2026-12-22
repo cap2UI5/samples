@@ -9,10 +9,12 @@ try{
   const frame=p.frameLocator("iframe");
   await p.waitForFunction(()=>document.querySelector("#status").textContent!=="Running…" && document.querySelector("#status").textContent.length);
   console.log(await p.locator("#status").innerText());
+  await p.locator("#code .tok-keyword").first().waitFor();
   await frame.locator("input").first().fill("Ada",{timeout:20000});
   await frame.getByText("Greet",{exact:true}).click();
   await frame.getByText("Hello Ada!",{exact:true}).waitFor();
   await p.selectOption("#starter","ts");
+  await p.locator("#code .tok-typeName").filter({hasText:"Button"}).first().waitFor({state:"attached"});
   await frame.getByText("Add one").click();
   await frame.getByText("Clicks: 1").waitFor();
   await p.click('[data-tab="events"]');
@@ -21,7 +23,8 @@ try{
   await p.click("#zip");
   if(process.env.LAB_ZIP)await (await download).saveAs(process.env.LAB_ZIP);
   else await download;
-  await p.fill("#code","while(true){}");
+  await p.locator("#code .cm-content").fill("while(true){}");
+  await p.locator("#code .tok-keyword").filter({hasText:"while"}).waitFor();
   await p.click("#run");
   await p.waitForFunction(()=>/interrupt|limit/i.test(document.querySelector("#status").textContent));
   await p.click("#reset");

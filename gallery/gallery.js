@@ -1,3 +1,4 @@
+import {highlight} from "./syntax.js";
 const el = id => document.getElementById(id);
 const { catalog, live } = await (await fetch("catalog.json")).json();
 const groups = [...new Set(catalog.map(x=>x.group))].sort();
@@ -39,7 +40,9 @@ async function select(){
   if(item!==selected)return;
   for(const lang of ["js","abap"]){
     const block=el(lang);
-    block.querySelector("pre").textContent=data[lang];
+    const pre=block.querySelector("pre");
+    if(lang==="js")highlight(pre,data.js);
+    else pre.textContent=data.abap;
     const button=block.querySelector("button");
     button.onclick=async()=>{
       try { await navigator.clipboard.writeText(data[lang]); button.textContent="Copied"; }

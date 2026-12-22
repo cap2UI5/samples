@@ -1,0 +1,15 @@
+/* Identical token colors in the editor and read-only source panels. */
+.tok-keyword, .tok-modifier { color: #b01843; }
+.tok-variableName, .tok-labelName { color: #174e82; }
+.tok-propertyName, .tok-function { color: #6634a5; }
+.tok-typeName, .tok-className { color: #99500a; }
+.tok-string, .tok-string2, .tok-regexp { color: #006451; }
+.tok-number, .tok-bool, .tok-null, .tok-atom { color: #99420b; }
+.tok-operator, .tok-punctuation { color: #544957; }
+.tok-comment, .tok-meta { color: #716575; font-style: italic; }
+.tok-definition, .tok-keyword, .tok-typeName { font-weight: 600; }
+pre, .cm-editor { tab-size: 2; font-variant-ligatures: none; }
+#js pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#js pre, pre#code, #code .cm-scroller {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
