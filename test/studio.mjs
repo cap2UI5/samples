@@ -58,7 +58,14 @@ try{
   await frame.getByText("Destination",{exact:true}).waitFor();
   assert.ok(await p.locator("#code .tok-typeName").filter({hasText:"Input"}).count());
   assert.ok(await p.locator("#code .tok-propertyName").filter({hasText:"_bind"}).count());
+  // Hold the catalog response so the first click cannot race initialization.
+  let release;
+  const gate=new Promise(resolve=>{release=resolve});
+  await p.route("**/catalog.json",async route=>{await gate;await route.continue()},{times:1});
   await p.click("#edit");
+  await p.waitForURL("**/lab.html#studio",{waitUntil:"commit"});
+  assert.ok(await p.isDisabled("#run"));
+  release();
   await p.click("#run");
   await frame.getByText("Budget",{exact:true}).waitFor();
   const download=p.waitForEvent("download");

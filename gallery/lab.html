@@ -9,6 +9,7 @@ a{color:#a32138}header a{margin-right:auto}button,select{font:inherit;border:1px
 pre{background:#fff6f6;color:#352529;font:14px/1.55 ui-monospace,monospace;padding:17px}pre{height:21vh;white-space:pre-wrap;overflow:auto;margin-top:8px}
 nav{margin-top:14px}small{display:block;color:#604d51;margin:9px 0}#status{font-weight:bold} @media(max-width:780px){main{padding:14px}.grid{grid-template-columns:1fr}#code,iframe{height:36vh}}
 :focus-visible{outline:2px solid #992337;outline-offset:1px}
+main button:disabled{opacity:.55;cursor:wait}
 </style>
 <link rel="stylesheet" href="portal.css">
 <nav class="portal" aria-label="Main"><a href="/">cap2UI5</a>
@@ -20,9 +21,9 @@ nav{margin-top:14px}small{display:block;color:#604d51;margin:9px 0}#status{font-
 <a class="launch" href="/samples/lab.html">Playground</a><a class="extra" href="https://github.com/cap2UI5">GitHub ↗</a>
 <button id="theme" aria-label="Theme">☾</button><button id="toggle" aria-expanded="false">Menu</button></nav>
 <script type="module" src="portal.js"></script>
-<main><header><a id="back" href="./">← All samples</a><select aria-label="Starter" id="starter">
+<main><header><a id="back" href="./">← All samples</a><select aria-label="Starter" id="starter" disabled>
 <option value="hello">Homepage · Hello</option><option value="494">494 · Data binding</option><option value="493">493 · Hello world</option><option value="ts">TypeScript · Counter</option></select>
-<button id="run">▶ Run</button><button id="reset">Reset</button><button id="share">Share</button><button id="zip">ZIP</button></header>
+<button id="run" disabled>▶ Run</button><button id="reset" disabled>Reset</button><button id="share" disabled>Share</button><button id="zip" disabled>ZIP</button></header>
 <style>
 #starter{max-width:min(390px,100%)}.grid{grid-template-columns:minmax(0,var(--left,50%)) 12px minmax(0,1fr);gap:0}
 #drag{cursor:col-resize;touch-action:none;display:grid;place-items:center;color:#aa3047}
@@ -34,11 +35,11 @@ nav{margin-top:14px}small{display:block;color:#604d51;margin:9px 0}#status{font-
 @media(max-width:780px){#drag{display:none}.grid{grid-template-columns:minmax(0,1fr);gap:12px}#workspace label:last-of-type{display:none}header{padding:0}h1{font-size:20px}}
 </style>
 <h1>Playground</h1><div id="workspace">
-<select id="lang" aria-label="Language"><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="abap">ABAP</option></select>
-<label><input type="checkbox" id="live" checked> Live preview</label>
+<select id="lang" disabled aria-label="Language"><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="abap">ABAP</option></select>
+<label><input type="checkbox" id="live" disabled checked> Live preview</label>
 <label>Editor width<input type="range" min="25" max="75" value="50" id="size"></label>
 <button id="wide">Full screen</button><span id="saveState"></span></div>
 <div id="scope" role="note"></div><a href="studio.html?tool=layout">Layout Editor</a> · <a href="studio.html?tool=convert">ABAP Converter</a> · <a href="studio.html?tool=builder">AI App Builder</a><small>Local browser simulation · JavaScript and TypeScript run inside QuickJS. Use the ZIP for real CAP, persistence and remote services. Shared code runs only after you press Run.</small>
 <div class="grid"><div id="code" class="editor"></div><span id="drag" aria-hidden="true">⋮</span><iframe id="runtime" src="surface.html" title="UI5 app"></iframe><div hidden id="snapshot"></div></div>
-<nav><button data-tab="messages">Console</button><button data-tab="events">Events</button><button data-tab="model">Model</button><button data-tab="xml">XML</button><span id="status" role="status"></span></nav>
+<nav><button data-tab="messages">Console</button><button data-tab="events">Events</button><button data-tab="model">Model</button><button data-tab="xml">XML</button><span id="status" role="status">Loading playground…</span></nav>
 <pre id="output"></pre></main><script type="module" src="lab.js"></script></html>

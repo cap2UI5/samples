@@ -70,7 +70,15 @@ window.addEventListener("message",e=>{
 for(const b of document.querySelectorAll("[data-tab]"))b.onclick=()=>{tab=b.dataset.tab;show();};
 const starter=el("starter"),lang=el("lang"),live=el("live");
 const params=new URLSearchParams(location.hash.slice(1));
-const {catalog}=await (await fetch("catalog.json")).json();
+async function getFile(name,format="json"){
+  const response=await fetch(name);
+  if(!response.ok)throw Error("Unable to load "+name);
+  return response[format]();
+}
+const {catalog}=await getFile("catalog.json").catch(error=>{
+  status("Catalog unavailable. Reload the page to retry.");
+  throw error;
+});
 for(const x of catalog)if(!["493","494"].includes(x.id))starter.add(new Option(x.id+" · "+x.title,x.id));
 const injected=params.has("code")||params.has("studio");
 if(injected)starter.add(new Option("Imported app","import"));
@@ -105,12 +113,23 @@ function run(){
 }
 async function openStarter(reset=false,keepLanguage=false){
   const turn=++version;
-  cancel();info={};events=[];show();status("");el("saveState").textContent="";
+  cancel();info={};events=[];show();status("Loading example…");
+  for(const name of ["run","reset","zip","share","live"])el(name).disabled=true;
+  el("code").inert=true;el("saveState").textContent="";
   const id=starter.value;
   sample=catalog.find(x=>x.id===id);
   if(!keepLanguage)lang.value=id==="ts"?"ts":"js";
   lang.querySelector('[value=abap]').disabled=!sample;
-  const data=sample?await (await fetch(id+".json")).json():{js:id==="hello"?await (await fetch("hello.js")).text():id==="import"?incoming||"":ts};
+  let data;
+  try{
+    data=sample?await getFile(id+".json"):{js:id==="hello"?await getFile("hello.js","text"):id==="import"?incoming||"":ts};
+  }catch{
+    if(turn===version){
+      status("Example unavailable. Select another example or reload to retry.");
+      starter.disabled=false;
+    }
+    return;
+  }
   if(turn!==version)return;
 
   let draft=null;
@@ -124,6 +143,9 @@ async function openStarter(reset=false,keepLanguage=false){
   el("back").href="./"+(sample?"#"+id:"");
   if(id!=="import")history.replaceState(null,"","#"+new URLSearchParams({id,lang:lang.value}));
   el("scope").textContent=sample?.partial?"Partial view. Run locally for custom controls, templates and formatting.":sample&&!sample.interactive?"Original first screen. Run edited code for a limited browser simulation. Use ZIP for full CAP behavior.":"";
+  status("");
+  el("code").inert=false;
+  for(const name of ["run","reset","share","starter","lang","live"])el(name).disabled=false;
   el("zip").disabled=lang.value==="abap";
   el("run").textContent=lang.value==="abap"?"Translate & run":"▶ Run";
   el("snapshot").hidden=true;frame.hidden=false;el("snapshot").replaceChildren();
