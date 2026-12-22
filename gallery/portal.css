@@ -1,0 +1,34 @@
+.portal{display:flex;align-items:center;gap:1.2rem;max-width:1320px;margin:auto;padding:14px 3%;font:600 15px system-ui;position:relative;z-index:5}
+.portal a,.portal summary{margin:0;color:inherit;text-decoration:none;cursor:pointer}
+.portal>a:first-child{margin-right:auto;font-size:21px;color:#b72140;letter-spacing:-.8px}
+.portal details{position:relative}
+.portal details div{position:absolute;background:white;top:2rem;left:0;padding:8px;box-shadow:0 12px 30px #4112;width:190px;border:1px solid #e6d6d9;border-radius:12px}
+.portal details a{display:block;padding:10px}
+.portal a:hover,.portal summary:hover{text-decoration:underline}
+.portal .launch{background:#b72140;color:white;padding:10px 15px;border-radius:9px}
+.portal button{border:1px solid #c998a2;padding:7px 10px;font:inherit;cursor:pointer;border-radius:8px;color:inherit}
+.portal #toggle{display:none}
+@media(max-width:930px){
+.portal{gap:.5rem;flex-wrap:wrap}
+.portal #toggle{display:block}
+.portal>:is(details,.extra){display:none}
+.portal.open>:is(details,.extra){display:block;width:100%;order:5;padding:8px}
+.portal details div{position:static;width:auto;box-shadow:none;margin-top:8px}
+}
+html.dark{color-scheme:dark;--ink:#f7edef;--muted:#d7c6ce;--accent:#ff8ba1;--wash:#2e242c;--border:#59434c;background:#19161c}
+.dark body,.dark main,.dark header,.dark .portal{background:#19161c;color:#f8edf1}
+.dark :is(section,article,.cards a,.row,.example,.portal details div,.editor,pre,textarea,input,button,select,.cm-editor,.cm-gutters,.outline){background:#29232c!important;color:#f8edf1!important;border-color:#59434c!important}
+.dark :is(a,p,small,footer,nav a,#status,#items b,.hint,li){color:#e3d3de}
+.dark :is(a,.portal>a:first-child,nav a.active,#status){color:#ff9eb2}
+.dark :is(.launch,.cta,button.primary,button[aria-pressed=true],#run,.download){background:#aa2241!important;color:white!important}
+.dark .tok-keyword{color:#ff93ac}.dark .tok-propertyName{color:#cfadff}.dark .tok-variableName{color:#96ceff}.dark .tok-string,.dark .tok-string2{color:#81dfc7}.dark .tok-comment,.dark .tok-punctuation,.dark .tok-operator{color:#d9cbd6}.dark .tok-typeName,.dark .tok-bool,.dark .tok-number{color:#ffcb86}
+.dark .cm-activeLine{background:#ffffff13!important}.dark .cm-tooltip{background:#392d3b;color:white}
+.dark :focus-visible{outline-color:#ff93ac}
+
+@media(max-width:520px){
+  nav.portal{width:100%;padding:12px 3%;gap:6px;font-size:14px}
+  .portal .launch,.portal button{padding:8px}
+  .portal>a:first-child{font-size:18px}
+  .portal img{width:24px;height:24px}
+}
+@media(max-width:350px){.portal img{display:none}}

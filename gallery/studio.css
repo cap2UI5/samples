@@ -12,6 +12,10 @@ button,select,input,textarea,.action{font:inherit;border:1px solid #d6bdc1;borde
 button,.action{font-weight:600;cursor:pointer;font-size:.93rem;text-decoration:none}
 button:hover,.row:hover{background:#fff1f3}button.primary,.action{color:white;background:#b92840;border-color:#b92840}button:disabled{opacity:.5;cursor:wait}
 input:not([type=checkbox]),textarea,select{width:100%;margin:.4rem 0 1rem}textarea{resize:vertical;min-height:110px}
+#translated{height:48vh;border:1px solid #d6bdc1;border-radius:8px}#target{border:none;padding:0}
+#report{overflow-wrap:anywhere}#controls input[type="checkbox"]{width:auto}
+#controls details{margin-bottom:1rem}
+@media(max-width:850px){#result{scroll-margin:10px}#controls .row button{min-width:40px}}
 iframe{width:100%;border:0;height:380px}pre#code{font-size:13px;line-height:1.7}#abap.editor{height:55vh;border:1px solid #d6bdc1;border-radius:8px;margin:.4rem 0 1rem}
 pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:58vh;overflow:auto;background:#fff7f8;padding:.9rem;border-radius:8px}
 .row{border-bottom:1px solid #eee;padding:.5rem 0}.row input:not([type=checkbox]){width:8rem;margin:0;flex:1}

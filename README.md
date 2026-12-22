@@ -4,7 +4,7 @@
 
 [Open the code lab](https://cap2ui5.github.io/samples/lab.html) · [Browse 76 projects](https://cap2ui5.github.io/samples/)
 
-Edit 493, 494 or the TypeScript counter and inspect events, XML, model, timing and logs. A QuickJS worker simulates a small client API and a UI5 preview renders supported controls. Shared links include source in the URL fragment. Keep secrets out and review code before running or installing a ZIP. Use `npm run gallery` for full CAP roundtrips on the original samples.
+Open any sample in the playground. Try 493, 494 or the TypeScript counter and inspect events, XML, model, timing and logs. A QuickJS worker simulates a small client API and a UI5 preview renders supported controls. Shared links include source in the URL fragment. Keep secrets out and review code before running or installing a ZIP. Use `npm run gallery` for full CAP roundtrips on the original samples.
 
 The [abap2UI5 samples](https://github.com/abap2UI5/samples) as
 [cap2UI5](https://github.com/cap2UI5/cap2UI5) apps, published as
@@ -297,8 +297,11 @@ The generated files stay out of the npm package.
 ## Browser tools
 
 Run `npm run gallery` and follow the playground links. [Layout Editor](https://cap2ui5.github.io/samples/studio.html?tool=layout)
-and App Builder generate plain CAP form modules. Open the result in the playground
-and choose ZIP to install it locally. The agent and integration demos use sample data.
+and App Builder generate forms or record apps with a CDS model and service. Choose
+CAP ZIP for a local project. The browser stores preview rows only in memory.
+Use synthetic data and review generated code before running it. The optional
+Chat Completions endpoint receives the prompt and, for refinements, field labels
+only when explicitly enabled. Never enter production credentials. The agent and integration demos use sample data.
 The optional Prompt API needs a provisioned browser model. Templates and search rules
 work without it. See [the tool guide](https://cap2ui5.github.io/docs/guide/tools).
 
@@ -306,3 +309,13 @@ The converter bundles the installed translator, abaplint and runtime ABAP source
 in a separate worker. Only Node package discovery and filesystem access are adapted.
 Run `LAB_URL=http://127.0.0.1:4004/playground/ node test/studio.mjs` against a running
 gallery to check the editor, converter parity, model adapter and handover.
+
+### Gallery maintenance
+
+Run `npm run gallery:build` and serve `app/playground` locally. Set `LAB_URL`
+to its URL including the trailing slash. With Playwright Chromium installed,
+run `node scripts/thumbnails.mjs` to refresh the images in `gallery/screens`,
+then rebuild the gallery. The partial view indicator identifies samples using
+CAP-specific custom controls, formatters or templates. Difficulty estimates
+use source length. Run `node test/workspace.mjs` to verify editing, drafts,
+uploads, translation and the record ZIP.
