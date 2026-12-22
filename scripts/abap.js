@@ -88,6 +88,7 @@ export function highlightAbap(element, source) {
 export function abapEditor(parent) {
   const editor = createEditor(parent);
   return {
+    diagnose:editor.diagnose,
     load(source) { editor.load(source, abap, "ABAP"); },
     get value() { return editor.value; }
   };

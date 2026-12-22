@@ -6,6 +6,9 @@ versions [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Inspect submitted values and model changes for the last 50 events. Test four more interactive samples.
+- Include JSON and HTML migration reports and link scrolling between source editors.
+
 ## [0.5.3] - 2026-12-22
 
 - Support plugin 0.11.x alongside 0.8.x, 0.9.x and 0.10.x.
