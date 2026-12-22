@@ -1,3 +1,4 @@
+import {typescript} from "./typescript.mjs";
 import {build} from "esbuild";
 import {fileURLToPath} from "node:url";
 import fs from "node:fs";
@@ -26,6 +27,7 @@ const groups = [
 const out = "app/playground";
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync("gallery",out,{recursive:true});
+execFileSync(process.execPath,["scripts/coverage.mjs"],{stdio:"inherit"});
 await (await import("./browser-translator.mjs")).translator(out);
 const files = fs.readdirSync("srv/apps").filter(n => /^z2ui5_cl_smp_app_\d+\.js$/.test(n)).sort();
 const read = f => fs.readFileSync("srv/apps/"+f,"utf8");
@@ -38,7 +40,7 @@ fs.writeFileSync(out+"/starter.json", JSON.stringify(manifest));
 fs.copyFileSync("LICENSE",out+"/LICENSE.txt");
 fs.writeFileSync(out+"/ABAP-LICENSE.txt",git("show",pin+":LICENSE"));
 fs.copyFileSync(fileURLToPath(import.meta.resolve("@jitl/quickjs-wasmfile-release-sync/wasm")),out+"/emscripten-module.wasm");
-await build({entryPoints:["scripts/translated.js","scripts/project.js","scripts/abap.js","scripts/syntax.js","scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
+await build({entryPoints:["scripts/batch.js","scripts/translated.js","scripts/project.js","scripts/abap.js","scripts/syntax.js","scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
 // Reduce the module fan-out on the browser tools route. Keep the generated
 // record class readable, including when exported from the built site.
 await build({entryPoints:["gallery/studio.js"],bundle:true,format:"esm",outdir:out,
@@ -71,7 +73,7 @@ try {
     const zip = zipSync(project);
     assert.deepEqual(unzipSync(zip)["srv/apps/"+file],strToU8(js));
     fs.writeFileSync(out+"/"+id+".zip",zip);
-    fs.writeFileSync(out+"/"+id+".json",JSON.stringify({js,abap,xml,model:r.json.MODEL||{}}));
+    fs.writeFileSync(out+"/"+id+".json",JSON.stringify({js,ts:typescript(js),abap,xml,model:r.json.MODEL||{}}));
     const controls=[...new Set(Array.from(xml.matchAll(/<(?:[\w.]+:)?([A-Z]\w*)\b/g),m=>m[1]))].sort();
     const level=js.length<3000?"Starter":js.length<6000?"Intermediate":"Advanced";
     const interactive=["493","494"].includes(id);

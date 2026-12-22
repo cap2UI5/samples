@@ -1,6 +1,6 @@
 // No host functions, file access or fetch exposed to the edited program.
 // The Worker is also terminated by the editor if compilation stalls.
-import ts from "typescript";
+import ts from "typescript-browser";
 import { getQuickJS } from "quickjs-emscripten";
 let vm;
 const bootstrap = function(){

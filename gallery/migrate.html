@@ -12,4 +12,10 @@
 <p>Start with a single abap2UI5 class. Translation runs in your browser.</p>
 <div class="bar"><a class="action" href="studio.html?tool=convert">Open ABAP Converter →</a><a href="/docs/guide/migration-from-abap2ui5">Migration guide</a></div>
 <div class="split"><section><h2>1. Translate and review</h2>Upload a .clas.abap file or load an original from the gallery. Check the report for server calls and unsupported constructs.</section>
-<section><h2>2. Test in CAP</h2>Edit the result, run a limited preview and download the ZIP. Install dependencies with npm install, then run npm start. Compare the events and bindings against the ABAP original.</section></div></main></html>
+<section><h2>2. Test in CAP</h2>Edit the result, run a limited preview and download the ZIP. Install dependencies with npm install, then run npm start. Compare the events and bindings against the ABAP original.</section></div><section><h2>Translate a project locally</h2>
+<p>Select classes, interfaces or a ZIP. Include dependencies for type lookup. Up to 100 sources, 60 KB each, 2 MB total.</p>
+<input id="files" type="file" multiple accept=".abap,.zip" aria-label="ABAP sources">
+<pre id="log" aria-live="polite"></pre><a id="result" hidden download="translation.zip">Download modules and report</a>
+<button id="assist" hidden>Explain diagnostics with the local browser model</button><p id="tip"></p>
+<h2>Migration coverage</h2><pre id="stats"></pre><a href="coverage.json">Per-class report</a></section>
+<script type="module" src="batch.js"></script></main></html>
