@@ -1,3 +1,4 @@
+import {highlight} from "./syntax.js";
 import {infer} from "./forms.js";
 
 const ordersData=[["Workstations",18240],["Warehouse scanners",12450],["Docking stations",11600],["Labels",490]];
@@ -77,8 +78,9 @@ export function integrations({$,heading,left,right,status}){
       const key=$("key").value.trim();
       if(!/^[a-zA-Z0-9_-]+$/.test(key))throw Error("Enter an ID or amount.");
       const [req,res]=catalog[$("service").selectedIndex][5](key);
-      $("request").textContent=typeof req==="string"?req:JSON.stringify(req,null,2);
-      $("response").textContent=JSON.stringify(res,null,2);
+      if (typeof req==="string" && req.startsWith("GET ")) $("request").textContent=req;
+      else highlight($("request"),typeof req==="string"?req:JSON.stringify(req,null,2));
+      highlight($("response"),JSON.stringify(res,null,2));
     }catch(e){status(e.message)}
   }
   $("service").onchange=()=>{

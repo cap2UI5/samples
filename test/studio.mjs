@@ -10,6 +10,10 @@ try{
   p.on("pageerror",e=>errors.push(e.message));
   const open=tool=>p.goto((process.env.LAB_URL||"http://127.0.0.1:49205/")+"studio.html?tool="+tool);
   const frame=p.frameLocator("iframe");
+  await p.goto((process.env.LAB_URL||"http://127.0.0.1:49205/")+"#494");
+  await p.click('[data-mode="both"]');
+  await p.locator("#js .tok-keyword").first().waitFor();
+  assert.equal(await p.textContent("#js pre"),await p.evaluate(async()=> (await (await fetch("494.json")).json()).js));
   await open("convert");
   await p.waitForFunction(()=>document.querySelector("#abap")?.value);
   const original=await p.inputValue("#abap");
@@ -36,6 +40,8 @@ try{
   await open("builder");
   await p.click("#generate");
   await frame.getByText("Destination",{exact:true}).waitFor();
+  assert.ok(await p.locator("#code .tok-typeName").filter({hasText:"Input"}).count());
+  assert.ok(await p.locator("#code .tok-propertyName").filter({hasText:"_bind"}).count());
   await p.click("#edit");
   await p.click("#run");
   await frame.getByText("Budget",{exact:true}).waitFor();

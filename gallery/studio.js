@@ -1,3 +1,4 @@
+import {highlight} from "./syntax.js";
 import {kinds,generate,localForm,form,infer} from "./forms.js";
 import {orders,integrations} from "./workshop.js";
 const $=id=>document.getElementById(id);
@@ -34,7 +35,7 @@ function output(){
     link.download="app.js";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
   };
   return source=>{
-    status("");$("code").textContent=source;worker?.terminate();clearTimeout(timer);rendered=null;
+    status("");highlight($("code"),source);worker?.terminate();clearTimeout(timer);rendered=null;
     frame.contentWindow.postMessage({clear:true},location.origin);
     for(const id of ["save","edit"])$(id).disabled=!source;
     if(!source)return;

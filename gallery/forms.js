@@ -14,7 +14,7 @@ export function generate(items){
     const value=text(label)||type;
     if(type==="Input"){
       attributes.push("  field"+i+' = "";');
-      nodes.push('<Label text="'+value+'"/><Input value="${client._bind(\'field'+i+'\')}"/>');
+      nodes.push('<Label text="'+value+'"/>', '<Input value="${client._bind(\'field'+i+'\')}"/>');
     }else if(type==="Button"){
       nodes.push('<Button text="'+value+'" press="${client._event(\'SUBMIT\')}"/>');
     }else nodes.push('<'+type+' text="'+value+'"/>');
@@ -24,12 +24,15 @@ export function generate(items){
 defineApp("MY_FORM", class {
 ${attributes.join("\n")}
   result = "";
+
   main(client) {
     if (client.check_on_event("SUBMIT")) {
-      this.result = "Submitted " + [${items.flatMap((x,i)=>x.type==="Input"?["this.field"+i]:[]).join(", ")}].join(" · ");
+      this.result = "Submitted " +
+        [${items.flatMap((x,i)=>x.type==="Input"?["this.field"+i]:[]).join(", ")}].join(" · ");
     }
     if (client.check_on_navigated()) {
-      client.view_display(\`<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+      client.view_display(\`<mvc:View
+        xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
         <Page title="My form"><VBox class="sapUiSmallMargin">
           ${nodes.join("\n          ")}
           <Text text="\${client._bind('result')}"/>
