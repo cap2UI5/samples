@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
       # The plugin from npm, in the version the peer dependency names - what a
@@ -44,6 +44,7 @@ jobs:
       - run: npm run gallery:build
         env:
           ABAP_SAMPLES: .abap2UI5-samples
+      - run: node test/exports.mjs
       # every sample beside its transpiled ABAP original, roundtrip for roundtrip
       - name: the samples behave as their ABAP originals
         run: |
@@ -57,6 +58,7 @@ jobs:
           LAB_URL=http://127.0.0.1:49195/ LAB_ZIP="$RUNNER_TEMP/lab.zip" npm run test:lab
           LAB_URL=http://127.0.0.1:49195/ FORM_ZIP="$RUNNER_TEMP/form.zip" node test/studio.mjs
           LAB_URL=http://127.0.0.1:49195/ node test/workspace.mjs
+          LAB_URL=http://127.0.0.1:49195/ node test/batch.mjs
           unzip -p "$RUNNER_TEMP/form.zip" srv/apps/app.js | node --input-type=module --check
           cd "$RUNNER_TEMP"
           unzip lab.zip -d lab

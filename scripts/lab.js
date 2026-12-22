@@ -137,7 +137,7 @@ async function openStarter(reset=false,keepLanguage=false){
     if(reset)localStorage.removeItem(key());
     else if(id!=="import")draft=localStorage.getItem(key());
   }catch{}
-  const source=draft??(lang.value==="abap"?data.abap:data.js);
+  const source=draft??(lang.value==="abap"?data.abap:lang.value==="ts"?data.ts??data.js:data.js);
   if(lang.value==="abap")editor.load(source,abap,"ABAP");
   else loadSource(source,lang.value==="ts");
   el("back").href="./"+(sample?"#"+id:"");

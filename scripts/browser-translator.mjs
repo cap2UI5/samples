@@ -31,10 +31,10 @@ export async function translator(out) {
       builder.onResolve({filter:/^(fs|path|crypto)$/},({path})=>({path,namespace:"library"}));
       builder.onLoad({filter:/.*/,namespace:"library"},({path})=>({
         contents:path==="fs" ? `const files=${JSON.stringify(files)};
-          exports.existsSync=d=>d==="downport";
-          exports.readdirSync=()=>Object.keys(files).map(name=>({name,isDirectory:()=>false}));
-          exports.readFileSync=name=>files[name];`
-          :path==="path"?'exports.join=(dir,name)=>name;exports.basename=p=>p.split("/").pop()'
+          exports.existsSync=d=>d==="downport"||d==="uploaded";
+          exports.readdirSync=dir=>Object.keys(dir==="uploaded"?globalThis.sources:files).map(name=>({name,isDirectory:()=>false}));
+          exports.readFileSync=name=>name.startsWith("uploaded/")?globalThis.sources[name.slice(9)]:files[name];`
+          :path==="path"?'exports.join=(dir,name)=>dir==="uploaded"?dir+"/"+name:name;exports.basename=p=>p.split("/").pop()'
           :'module.exports={}' // abaplint rename and downport rules are not used
       }));
     }}]
