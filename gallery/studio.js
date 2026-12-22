@@ -135,7 +135,7 @@ function layout(){
   render();
 }
 async function convert(){
-  heading("ABAP Converter","Translate one abap2UI5 class with @cap2ui5/abap2js 0.10.0 in your browser. The preview supports simple forms. Run complex screens and services in CAP.");
+  heading("ABAP Converter","Translate one abap2UI5 class with @cap2ui5/abap2js 0.11.0 in your browser. The preview supports simple forms. Run complex screens and services in CAP.");
   left.innerHTML='<strong>ABAP class</strong><div id="abap" class="editor"></div><div class="bar"><button class="primary" id="translate">Translate</button><button id="example">Load 494</button></div><a href="ABAP-LICENSE.txt">Sample license</a>';
   const {abapEditor}=await import("./abap.js");
   const editor=abapEditor($("abap"));
