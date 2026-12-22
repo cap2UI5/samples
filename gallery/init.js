@@ -8,7 +8,7 @@ function(XMLView,JSONModel,Controller,Fragment,MessageToast){
     const {xml:source,model}=await (await fetch(id+".json")).json();
     let xml=source;
     // The static site has no CAP custom controls, formatter or XML preprocessor.
-    if(/z2ui5\.cc|z2ui5\/model\/formatter|<template:/.test(xml)){
+    if(/<z2ui5:|core:require="[^"]*z2ui5\/model\/formatter|<template:/.test(xml)){
       const doc=new DOMParser().parseFromString(xml,"application/xml");
       for(const node of [...doc.getElementsByTagName("*")]){
         if(node.prefix==="z2ui5"||node.prefix==="template"){node.remove();continue}
