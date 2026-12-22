@@ -38,7 +38,7 @@ fs.writeFileSync(out+"/starter.json", JSON.stringify(manifest));
 fs.copyFileSync("LICENSE",out+"/LICENSE.txt");
 fs.writeFileSync(out+"/ABAP-LICENSE.txt",git("show",pin+":LICENSE"));
 fs.copyFileSync(fileURLToPath(import.meta.resolve("@jitl/quickjs-wasmfile-release-sync/wasm")),out+"/emscripten-module.wasm");
-await build({entryPoints:["scripts/syntax.js","scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
+await build({entryPoints:["scripts/abap.js","scripts/syntax.js","scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
 const catalog = [];
 await cds.plugins;
 assert.equal(cds.env.requires.db.kind,"sqlite");

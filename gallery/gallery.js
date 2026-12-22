@@ -4,6 +4,13 @@ const { catalog, live } = await (await fetch("catalog.json")).json();
 const groups = [...new Set(catalog.map(x=>x.group))].sort();
 for(const g of groups) el("group").add(new Option(g,g));
 let selected, mode="preview";
+let highlightAbap;
+async function showAbap() {
+  const pre=el("abap").querySelector("pre");
+  if (pre.firstElementChild || !pre.textContent) return;
+  highlightAbap ??= (await import("./abap.js")).highlightAbap;
+  highlightAbap(pre, pre.textContent);
+}
 function list(){
   const q = el("q").value.trim().toLowerCase();
   const matches = catalog.filter(x=>(!el("group").value || x.group===el("group").value) &&
@@ -22,6 +29,7 @@ function display(){
   for(const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed",b.dataset.mode===mode);
   el("preview").hidden=mode!=="preview";
   el("source").hidden=mode==="preview";
+  if(mode==="abap" || mode==="both") showAbap();
   for(const lang of ["js","abap"]) el(lang).hidden=mode!==lang && mode!=="both";
 }
 async function select(){

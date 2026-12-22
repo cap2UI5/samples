@@ -107,10 +107,13 @@ function layout(){
 }
 async function convert(){
   heading("ABAP Converter","Translate one abap2UI5 class with @cap2ui5/abap2js 0.10.0 in your browser. The preview supports simple forms. Run complex screens and services in CAP.");
-  left.innerHTML='<label>ABAP class<textarea class="code" id="abap" rows="21" maxlength="60000"></textarea></label><div class="bar"><button class="primary" id="translate">Translate</button><button id="example">Load 494</button></div><a href="ABAP-LICENSE.txt">Sample license</a>';
+  left.innerHTML='<strong>ABAP class</strong><div id="abap" class="editor"></div><div class="bar"><button class="primary" id="translate">Translate</button><button id="example">Load 494</button></div><a href="ABAP-LICENSE.txt">Sample license</a>';
+  const {abapEditor}=await import("./abap.js");
+  const editor=abapEditor($("abap"));
   const show=output();show("");
   const translate=$("translate");
   translate.onclick=()=>{
+    if(editor.value.length>60000){show("");return status("Use a single class up to 60,000 characters.");}
     translate.disabled=true;show("");status("Translating…");
     const w=new Worker("convert.js");
     const finish=data=>{
@@ -120,10 +123,10 @@ async function convert(){
     };
     const timeout=setTimeout(()=>finish({error:"Translation exceeded 20 seconds."}),20000);
     w.onmessage=e=>finish(e.data);w.onerror=e=>finish({error:e.message||"Translation failed"});
-    w.postMessage($("abap").value);
+    w.postMessage(editor.value);
   };
   $("example").onclick=async()=>{
-    $("abap").value=(await (await fetch("494.json")).json()).abap;
+    editor.load((await (await fetch("494.json")).json()).abap);
   };
   await $("example").onclick();
 }

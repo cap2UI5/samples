@@ -9,20 +9,11 @@ a{color:#a32138}header a{margin-right:auto}button,select{font:inherit;border:1px
 pre{background:#fff6f6;color:#352529;font:14px/1.55 ui-monospace,monospace;padding:17px}pre{height:21vh;white-space:pre-wrap;overflow:auto;margin-top:8px}
 nav{margin-top:14px}small{display:block;color:#604d51;margin:9px 0}#status{font-weight:bold} @media(max-width:780px){main{padding:14px}.grid{grid-template-columns:1fr}#code,iframe{height:36vh}}
 :focus-visible{outline:2px solid #992337;outline-offset:1px}
-#code{background:#fff7f8;overflow:hidden}
-#code .cm-editor{height:100%;color:#302534}
-#code .cm-scroller{font:14px/1.6 ui-monospace,monospace}
-#code .cm-content{padding:10px 0}
-#code .cm-line{padding:0 12px}
-#code .cm-gutters{background:#fcf1f3;color:#78616b;border-color:#ecdadd}
-#code .cm-activeLine{background:#b018430b}
-#code:focus-within{outline:2px solid #992337}
-#code .cm-focused{outline:none}
 </style>
 <main><header><a id="back" href="./">← All samples</a><select aria-label="Starter" id="starter">
 <option value="494">494 · Data binding</option><option value="493">493 · Hello world</option><option value="ts">TypeScript · Counter</option></select>
 <button id="run">▶ Run</button><button id="reset">Reset</button><button id="share">Share</button><button id="zip">ZIP</button></header>
 <h1>Playground</h1><a href="studio.html?tool=layout">Layout Editor</a> · <a href="studio.html?tool=convert">ABAP Converter</a> · <a href="studio.html?tool=builder">AI App Builder</a><small>Local browser simulation · JavaScript and TypeScript run inside QuickJS. Use the ZIP for real CAP, persistence and remote services. Shared code runs only after you press Run.</small>
-<div class="grid"><div id="code"></div><iframe src="surface.html" title="UI5 app"></iframe></div>
+<div class="grid"><div id="code" class="editor"></div><iframe src="surface.html" title="UI5 app"></iframe></div>
 <nav><button data-tab="messages">Console</button><button data-tab="events">Events</button><button data-tab="model">Model</button><button data-tab="xml">XML</button><span id="status" role="status"></span></nav>
 <pre id="output"></pre></main><script type="module" src="lab.js"></script></html>

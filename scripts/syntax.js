@@ -1,7 +1,7 @@
 import {parser as javascript} from "@lezer/javascript";
 import {parser as xml} from "@lezer/xml";
 import {parseMixed} from "@lezer/common";
-import {classHighlighter, highlightTree} from "@lezer/highlight";
+import {highlight as render} from "./render.js";
 
 // Parse XML between the JS interpolations in UI5 view templates.
 const views = parseMixed((node, input) => {
@@ -22,16 +22,5 @@ const views = parseMixed((node, input) => {
 export const js = javascript.configure({wrap: views});
 
 export function highlight(element, source, parser = js) {
-  const fragment = document.createDocumentFragment();
-  let pos = 0;
-  highlightTree(parser.parse(source), classHighlighter, (from, to, classes) => {
-    if (pos < from) fragment.append(source.slice(pos, from));
-    const token = document.createElement("span");
-    token.className = classes;
-    token.textContent = source.slice(from, to);
-    fragment.append(token);
-    pos = to;
-  });
-  fragment.append(source.slice(pos));
-  element.replaceChildren(fragment);
+  render(element, source, parser);
 }
