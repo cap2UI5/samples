@@ -1,10 +1,15 @@
 import {zipSync,strToU8} from "fflate";
 import {createEditor} from "./editor.js";
-import {highlight} from "./syntax.js";
+import {LRLanguage} from "@codemirror/language";
+import {js,highlight} from "./syntax.js";
 import {parser as xml} from "@lezer/xml";
 const el=k=>document.getElementById(k);
 const frame=document.querySelector("iframe");
 const editor=createEditor(el("code"));
+function loadSource(source, typescript) {
+  const parser = typescript ? js.configure({dialect: "ts"}) : js;
+  editor.load(source, LRLanguage.define({parser}), typescript ? "TypeScript" : "JavaScript");
+}
 const ts=`import { defineApp, type Client } from "@cap2ui5/cds-plugin";
 
 defineApp("COUNTER", class {
@@ -62,7 +67,7 @@ async function reset(){
   const id=starter.value;
   const source=id==="ts"?ts:(await (await fetch(id+".json")).json()).js;
   if(starter.value!==id)return;
-  editor.load(source,id==="ts");
+  loadSource(source,id==="ts");
   history.replaceState(null,"","#id="+id);
   run();
 }
@@ -90,4 +95,4 @@ el("zip").onclick=async()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zipSync(files)]));a.download="cap2ui5-lab.zip";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
-if(params.has("studio")&&sessionStorage.getItem("studio-source")){editor.load(sessionStorage.getItem("studio-source"),false);sessionStorage.removeItem("studio-source");status("Review generated code and press Run");}else if(params.has("code")){editor.load(params.get("code"),starter.value==="ts");status("Review shared code before running");}else await reset();
+if(params.has("studio")&&sessionStorage.getItem("studio-source")){loadSource(sessionStorage.getItem("studio-source"),false);sessionStorage.removeItem("studio-source");status("Review generated code and press Run");}else if(params.has("code")){loadSource(params.get("code"),starter.value==="ts");status("Review shared code before running");}else await reset();

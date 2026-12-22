@@ -9,7 +9,16 @@
 .tok-comment, .tok-meta { color: #716575; font-style: italic; }
 .tok-definition, .tok-keyword, .tok-typeName { font-weight: 600; }
 pre, .cm-editor { tab-size: 2; font-variant-ligatures: none; }
-#js pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-#js pre, pre#code, #code .cm-scroller {
+#js pre, #abap pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#js pre, #abap pre, pre#code, .editor .cm-scroller {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
+.editor{background:#fff7f8;overflow:hidden}
+.editor .cm-editor{height:100%;color:#302534}
+.editor .cm-scroller{font-size:14px;line-height:1.6}
+.editor .cm-content{padding:10px 0}
+.editor .cm-line{padding:0 12px}
+.editor .cm-gutters{background:#fcf1f3;color:#78616b;border-color:#ecdadd}
+.editor .cm-activeLine{background:#b018430b}
+.editor:focus-within{outline:2px solid #992337}
+.editor .cm-focused{outline:none}

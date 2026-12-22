@@ -11,22 +11,38 @@ try{
   const open=tool=>p.goto((process.env.LAB_URL||"http://127.0.0.1:49205/")+"studio.html?tool="+tool);
   const frame=p.frameLocator("iframe");
   await p.goto((process.env.LAB_URL||"http://127.0.0.1:49205/")+"#494");
+  await p.locator("#js .tok-keyword").first().waitFor({state:"attached"});
   await p.click('[data-mode="both"]');
   await p.locator("#js .tok-keyword").first().waitFor();
   assert.equal(await p.textContent("#js pre"),await p.evaluate(async()=> (await (await fetch("494.json")).json()).js));
+  const original=await p.evaluate(async()=> (await (await fetch("494.json")).json()).abap);
+  await p.locator("#abap .tok-keyword").first().waitFor();
+  assert.equal(await p.textContent("#abap pre"),original);
+  await p.click('[data-mode="abap"]');
+  await p.locator("#abap .tok-propertyName").filter({hasText:"view_display"}).first().waitFor();
   await open("convert");
-  await p.waitForFunction(()=>document.querySelector("#abap")?.value);
-  const original=await p.inputValue("#abap");
+  await p.locator("#abap .tok-keyword").filter({hasText:"CLASS"}).first().waitFor();
   await p.click("#translate");
   await p.waitForFunction(()=>document.querySelector("#status").textContent!=="Translating…");
   console.log("Translator",await p.innerText("#status"));
   assert.ok((await p.textContent("#code"))===abap2js(original,{format:"esm"}).code,"Unexpected converter output");
   await frame.getByText("Greet",{exact:true}).waitFor();
-  await p.fill("#abap","invalid class");
+  const input=p.locator("#abap .cm-content");
+  await input.fill('* first line\nDaTa(s) = |Hi { client->read( |world { n }| ) }!|. " comment\nIF line = 42.\nENDIF.');
+  for (const [kind, text] of [
+    ["keyword","DaTa"], ["propertyName","read"], ["string","world"],
+    ["variableName","n"], ["comment","first line"], ["comment","comment"], ["number","42"]
+  ]) {
+    await input.locator(".tok-"+kind).filter({hasText:text}).first().waitFor();
+  }
+  await input.fill("invalid class");
+  await input.locator(".tok-keyword").filter({hasText:"class"}).waitFor();
   await p.click("#translate");
   await p.waitForFunction(()=>document.querySelector("#status").textContent!=="Translating…");
   assert.ok(await p.innerText("#status"));
   assert.ok(await p.isDisabled("#save"));
+  await p.click("#example");
+  await input.locator(".tok-keyword").filter({hasText:"CLASS"}).first().waitFor();
   await open("layout");
   await p.getByText("+ Input").dragTo(p.locator(".row").first());
   assert.equal(await p.locator(".row").count(),5);
