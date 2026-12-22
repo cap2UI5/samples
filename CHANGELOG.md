@@ -6,6 +6,12 @@ versions [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-22
+
+- Support plugin 0.11.x alongside 0.8.x, 0.9.x and 0.10.x.
+- Build the gallery and TypeScript downloads with plugin and translator 0.11.0.
+- Include browser project migration, diagnostics and the per-class coverage report in the gallery.
+
 ## [0.5.2] - 2026-12-21
 
 - Support plugin 0.10.x alongside 0.8.x and 0.9.x.

@@ -26,7 +26,7 @@ original's comments and texts, all of them, as they are.
 ## Add them to your project
 
 In a CAP project with [`@cap2ui5/cds-plugin`](https://github.com/cap2UI5/cap2UI5)
-0.8.x, 0.9.x or 0.10.x:
+0.8.x, 0.9.x, 0.10.x or 0.11.x:
 
 ```bash
 npm add -D @cap2ui5/samples
