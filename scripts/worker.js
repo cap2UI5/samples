@@ -25,6 +25,7 @@ const bootstrap = function(){
   function defineApp(name,App){app=new App();}
   const api={defineApp,z2ui5_cl_ui5_view_builder:{factory:()=>new Builder()}};
   globalThis.require=name=>{
+    if(name==="@sap/cds")return {default:{services:{}}};
     if(name!=="@cap2ui5/cds-plugin") throw Error("Run this dependency locally in CAP");
     return api;
   };
@@ -54,7 +55,12 @@ onmessage=async({data:{source,action="",values={}}})=>{
     if(source!==undefined){
       if(source.length>40000)throw Error("The editor accepts up to 40,000 characters");
       const result=ts.transpileModule(source,{reportDiagnostics:true,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
-      if(result.diagnostics.length)throw Error(result.diagnostics[0].messageText);
+      if(result.diagnostics.length){
+        const d=result.diagnostics[0];
+        const line=(d.file?.getLineAndCharacterOfPosition(d.start??0).line??0)+1;
+        postMessage({line,error:ts.flattenDiagnosticMessageText(d.messageText," ")});
+        return;
+      }
       code="("+bootstrap.toString()+")();\n"+result.outputText+"\n";
       const Q=await getQuickJS();
       vm=Q.newContext();

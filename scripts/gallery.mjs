@@ -38,7 +38,11 @@ fs.writeFileSync(out+"/starter.json", JSON.stringify(manifest));
 fs.copyFileSync("LICENSE",out+"/LICENSE.txt");
 fs.writeFileSync(out+"/ABAP-LICENSE.txt",git("show",pin+":LICENSE"));
 fs.copyFileSync(fileURLToPath(import.meta.resolve("@jitl/quickjs-wasmfile-release-sync/wasm")),out+"/emscripten-module.wasm");
-await build({entryPoints:["scripts/abap.js","scripts/syntax.js","scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
+await build({entryPoints:["scripts/translated.js","scripts/project.js","scripts/abap.js","scripts/syntax.js","scripts/lab.js","scripts/worker.js"],bundle:true,format:"esm",outdir:out,minify:true,legalComments:"linked"});
+// Reduce the module fan-out on the browser tools route. Keep the generated
+// record class readable, including when exported from the built site.
+await build({entryPoints:["gallery/studio.js"],bundle:true,format:"esm",outdir:out,
+  external:["./abap.js","./translated.js","./project.js","./syntax.js"]});
 const catalog = [];
 await cds.plugins;
 assert.equal(cds.env.requires.db.kind,"sqlite");
@@ -68,7 +72,12 @@ try {
     assert.deepEqual(unzipSync(zip)["srv/apps/"+file],strToU8(js));
     fs.writeFileSync(out+"/"+id+".zip",zip);
     fs.writeFileSync(out+"/"+id+".json",JSON.stringify({js,abap,xml,model:r.json.MODEL||{}}));
-    catalog.push({id,app,group,title,keys,summary});
+    const controls=[...new Set(Array.from(xml.matchAll(/<(?:[\w.]+:)?([A-Z]\w*)\b/g),m=>m[1]))].sort();
+    const level=js.length<3000?"Starter":js.length<6000?"Intermediate":"Advanced";
+    const interactive=["493","494"].includes(id);
+    const partial=/<z2ui5:|core:require="[^"]*z2ui5\/model\/formatter|<template:/.test(xml);
+    const screen=fs.existsSync("gallery/screens/"+id+".jpg");
+    catalog.push({id,app,group,title,keys,summary,controls,level,interactive,screen,partial});
   }
   assert.equal(new Set(catalog.map(x=>x.id)).size,files.length);
   fs.writeFileSync(out+"/catalog.json",JSON.stringify({pin,catalog,live:!process.argv.includes("--static")}));
