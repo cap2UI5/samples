@@ -26,6 +26,7 @@ const groups = [
 const out = "app/playground";
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync("gallery",out,{recursive:true});
+await (await import("./browser-translator.mjs")).translator(out);
 const files = fs.readdirSync("srv/apps").filter(n => /^z2ui5_cl_smp_app_\d+\.js$/.test(n)).sort();
 const read = f => fs.readFileSync("srv/apps/"+f,"utf8");
 const manifest = {

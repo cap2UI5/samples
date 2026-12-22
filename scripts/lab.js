@@ -82,4 +82,4 @@ el("zip").onclick=async()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zipSync(files)]));a.download="cap2ui5-lab.zip";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
-if(params.has("code")){editor.value=params.get("code");status("Review shared code before running");}else await reset();
+if(params.has("studio")&&sessionStorage.getItem("studio-source")){editor.value=sessionStorage.getItem("studio-source");sessionStorage.removeItem("studio-source");status("Review generated code and press Run");}else if(params.has("code")){editor.value=params.get("code");status("Review shared code before running");}else await reset();

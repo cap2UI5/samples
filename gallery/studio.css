@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui;color:#281e20;background:#fffbfb}
+header,nav,.bar,.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+header{background:white;border-bottom:1px solid #ebdadd;justify-content:space-between;padding:1rem 4vw}
+nav{gap:1.2rem;font-size:.94rem}nav a,.brand{text-decoration:none;font-weight:600;color:#372e30}
+a,nav a.active,a:hover,.brand{color:#ae233c}.brand{font-size:1.4rem;letter-spacing:-.05em}
+main{width:min(92%,1320px);margin:2rem auto}h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.055em;line-height:1.1;margin-bottom:.6rem}h2{font-size:1.12rem;margin:.5rem 0 1rem}
+p,small,footer{color:#655459}#intro{max-width:76ch;margin:0 0 1.8rem}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+section{min-width:0;border:1px solid #eadcdd;border-radius:16px;background:white;padding:clamp(.9rem,2vw,1.6rem)}
+button,select,input,textarea,.action{font:inherit;border:1px solid #d6bdc1;border-radius:8px;color:inherit;background:white;padding:.55rem .85rem;max-width:100%}
+button,.action{font-weight:600;cursor:pointer;font-size:.93rem;text-decoration:none}
+button:hover,.row:hover{background:#fff1f3}button.primary,.action{color:white;background:#b92840;border-color:#b92840}button:disabled{opacity:.5;cursor:wait}
+input:not([type=checkbox]),textarea,select{width:100%;margin:.4rem 0 1rem}textarea{resize:vertical;min-height:110px}
+iframe{width:100%;border:0;height:380px}pre,textarea.code{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:58vh;overflow:auto;background:#fff7f8;padding:.9rem;border-radius:8px}
+.row{border-bottom:1px solid #eee;padding:.5rem 0}.row input:not([type=checkbox]){width:8rem;margin:0;flex:1}
+.bar{margin:.8rem 0}#status{color:#9e2239;font-weight:600}li{margin:.5rem 0;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #aa2941;outline-offset:2px}
+@media(max-width:850px){.split{grid-template-columns:minmax(0,1fr)}nav{gap:.5rem 1rem}main{margin:1rem auto}.row input:not([type=checkbox]){flex-basis:100%}}

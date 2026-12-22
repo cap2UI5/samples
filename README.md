@@ -293,3 +293,16 @@ an empty password. Local preview runs real CAP events.
 The public preview renders the first XML view and model from a real development
 roundtrip. Server events and runtime-specific controls need the local project.
 The generated files stay out of the npm package.
+
+## Browser tools
+
+Run `npm run gallery` and follow the playground links. [Layout Editor](https://cap2ui5.github.io/samples/studio.html?tool=layout)
+and App Builder generate plain CAP form modules. Open the result in the playground
+and choose ZIP to install it locally. The agent and integration demos use sample data.
+The optional Prompt API needs a provisioned browser model. Templates and search rules
+work without it. See [the tool guide](https://cap2ui5.github.io/docs/guide/tools).
+
+The converter bundles the installed translator, abaplint and runtime ABAP sources
+in a separate worker. Only Node package discovery and filesystem access are adapted.
+Run `LAB_URL=http://127.0.0.1:4004/playground/ node test/studio.mjs` against a running
+gallery to check the editor, converter parity, model adapter and handover.
