@@ -23,7 +23,7 @@ jobs:
       # The plugin from npm, in the version the peer dependency names - what a
       # project that adds the samples runs them on. No lockfile, as in
       # cap2UI5: the run tests what an install gets today.
-      - run: npm install --no-audit --no-fund
+      - run: bash scripts/install-ci.sh
       - run: npm test
 
       # ---- the package: packed as publish packs it, installed into a
