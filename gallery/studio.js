@@ -157,6 +157,19 @@ async function convert(){
     highlight($("code"),source);
     debounce=setTimeout(()=>show(source),450);
   });
+  const sync=document.createElement("input");
+  sync.type="checkbox";
+  const label=document.createElement("label");
+  label.append(sync," Sync scroll by percentage");
+  $("target").prepend(label);
+  for(const [a,b] of [["abap","translated"],["translated","abap"]]){
+    const from=$(a).querySelector(".cm-scroller"),to=$(b).querySelector(".cm-scroller");
+    from.addEventListener("scroll",()=>{
+      if(!sync.checked || !from.matches(":hover, :focus-within"))return;
+      const ratio=from.scrollTop/Math.max(1,from.scrollHeight-from.clientHeight);
+      to.scrollTop=ratio*(to.scrollHeight-to.clientHeight);
+    });
+  }
   function clearTranslation(){
     clearTimeout(debounce);show("");$("target").hidden=true;$("report").textContent="Translate to check this class.";
   }
@@ -169,7 +182,7 @@ async function convert(){
     const finish=data=>{
       clearTimeout(timeout);w.terminate();translate.disabled=false;
       if(editor.value!==original)return status("Class changed. Translate again.");
-      if(data.error){$("report").textContent="Translation stopped. "+data.error;return status(data.error)}
+      if(data.error){if(data.line)editor.diagnose(data.error,data.line);$("report").textContent="Translation stopped. "+data.error;return status(data.error)}
       const risks=original.split("\n").flatMap((line,i)=>/^(?!\s*["*]).*\b(?:SELECT|CALL FUNCTION|CALL TRANSACTION|COMMIT WORK|UPDATE|DELETE FROM|SUBMIT|EXEC SQL)\b/i.test(line)?[i+1]:[]);
       const markers=data.split("\n").flatMap((line,i)=>/TODO|unsupported|not implemented/i.test(line)?[i+1]:[]);
       $("report").textContent="Translated. "+(risks.length?"Review server operations on ABAP lines "+risks.join(", ")+". ":"")+

@@ -10,3 +10,4 @@ package-lock.json
 test/.originals/
 .deps/
 app/playground/
+.candidate-*/

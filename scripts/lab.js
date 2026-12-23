@@ -34,7 +34,7 @@ function show(){
   const output=el("output");
   if(tab==="xml")highlight(output,info.xml||"",xml);
   else if(tab==="messages")output.textContent=(info.messages||[]).join("\n");
-  else highlight(output,JSON.stringify(tab==="events"?events:info.model,null,2)??"");
+  else highlight(output,JSON.stringify(tab==="events"?events:tab==="changes"?events.at(-1)?.changes??[]:info.model,null,2)??"");
 }
 function send(data){
   clearTimeout(timer);
@@ -55,7 +55,13 @@ function execute(source){
       status((data.line?"Line "+data.line+": ":"")+(data.error||"Use the ZIP for this sample"));
       return;
     }
-    info=data;events.push({event:data.action||"INIT",ms:+data.ms.toFixed(2)});
+    const before=info.model||{};
+    const changes=[...new Set([...Object.keys(before),...Object.keys(data.model)])]
+      .filter(field=>before[field]!==data.model[field])
+      .map(field=>({field,before:before[field],after:data.model[field]}));
+    info=data;
+    events.push({event:data.action||"INIT",values:data.values,changes,ms:+data.ms.toFixed(2)});
+    if(events.length>50)events.shift();
     status(events.at(-1).event+" · "+events.at(-1).ms+" ms");
     frame.contentWindow.postMessage({xml:data.xml,model:data.model,messages:data.messages},location.origin);show();
   };
@@ -106,7 +112,7 @@ function run(){
   timer=setTimeout(()=>{w.terminate();status("Translation timeout")},20000);
   w.onmessage=({data})=>{
     clearTimeout(timer);w.terminate();
-    if(data.error)return status(data.error);
+    if(data.error){if(data.line)editor.diagnose(data.error,data.line);return status(data.error);}
     execute(data);
   };
   w.postMessage(editor.value);

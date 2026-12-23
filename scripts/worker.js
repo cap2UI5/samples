@@ -75,7 +75,7 @@ onmessage=async({data:{source,action="",values={}}})=>{
       const data=vm.dump(handle);
       if(result.error)throw Error(data.message||"Program stopped");
       if(typeof data!=="string"||data.length>120000)throw Error("Output exceeds preview limits");
-      postMessage({...JSON.parse(data),ms:performance.now()-start,action});
+      postMessage({...JSON.parse(data),ms:performance.now()-start,action,values});
     } finally {handle.dispose();}
   }catch(e){postMessage({error:String(e.message)});}
 };

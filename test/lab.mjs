@@ -13,6 +13,10 @@ try{
   await frame.locator("input").first().fill("Ada",{timeout:20000});
   await frame.getByText("Greet",{exact:true}).click();
   await frame.getByText("Hello Ada!",{exact:true}).waitFor();
+  await p.click('[data-tab="changes"]');
+  assert.match(await p.innerText("#output"),/Ada/);
+  await p.click('[data-tab="events"]');
+  assert.match(await p.innerText("#output"),/GREET/);
   await p.selectOption("#starter","ts");
   await p.locator("#code .tok-typeName").filter({hasText:"Button"}).first().waitFor({state:"attached"});
   await frame.getByText("Add one").click();

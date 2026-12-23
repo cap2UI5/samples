@@ -319,3 +319,12 @@ then rebuild the gallery. The partial view indicator identifies samples using
 CAP-specific custom controls, formatters or templates. Difficulty estimates
 use source length. Run `node test/workspace.mjs` to verify editing, drafts,
 uploads, translation and the record ZIP.
+
+### Compare a development translator
+
+After installing dependencies in both repositories and running
+`npm run gallery:build`, run `node scripts/candidate.mjs ../core/abap2js`.
+The script checks the pinned corpus, then generates and compares the extended
+set in a temporary project. A translated class is counted separately from a
+sample whose startup and initial events match transpiled ABAP. This check
+leaves the published gallery and its stable dependency untouched.

@@ -76,7 +76,7 @@ try {
     fs.writeFileSync(out+"/"+id+".json",JSON.stringify({js,ts:typescript(js),abap,xml,model:r.json.MODEL||{}}));
     const controls=[...new Set(Array.from(xml.matchAll(/<(?:[\w.]+:)?([A-Z]\w*)\b/g),m=>m[1]))].sort();
     const level=js.length<3000?"Starter":js.length<6000?"Intermediate":"Advanced";
-    const interactive=["493","494"].includes(id);
+    const interactive=["050","382","493","494","516","519"].includes(id);
     const partial=/<z2ui5:|core:require="[^"]*z2ui5\/model\/formatter|<template:/.test(xml);
     const screen=fs.existsSync("gallery/screens/"+id+".jpg");
     catalog.push({id,app,group,title,keys,summary,controls,level,interactive,screen,partial});
